@@ -31,6 +31,7 @@ alias gcountall="git rev-list --all --count"
 # Aliases — misc
 alias whatismyip="dig +short myip.opendns.com @resolver1.opendns.com"
 alias whitespace="sed 's/ /·/g;s/\t/￫/g;s/\r/§/g;s/\$/¶/g'"
+command -v bat &>/dev/null && alias cat='bat'
 
 # Tool integrations — only run if the binary is present, so the same rc works
 # on machines where these aren't installed yet.
