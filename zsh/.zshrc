@@ -12,9 +12,12 @@ bindkey -e
 HISTSIZE=10000
 SAVEHIST=10000
 HISTFILE="$HOME/.zsh_history"
-# atuin owns history search (see init below); SHARE_HISTORY dropped so
-# per-terminal up-arrow isn't undercut by zsh sharing the history file.
-setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
+# Up-arrow is zsh-native (atuin init uses --disable-up-arrow), so a new
+# shell loads full history at startup and scrolls back through it.
+# SHARE_HISTORY stays off so other live terminals don't bleed into this
+# session's up-arrow; INC_APPEND_HISTORY writes each command out
+# immediately, so freshly opened shells still pick up the full history.
+setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS INC_APPEND_HISTORY
 
 # Completion init — needed before antidote loads OMZ plugins (e.g. gitfast)
 # that source bash completions and call `complete`.
@@ -38,7 +41,7 @@ command -v bat &>/dev/null && alias cat='bat'
 # Tool integrations — only run if the binary is present, so the same rc works
 # on machines where these aren't installed yet.
 command -v mise     &>/dev/null && eval "$(mise activate zsh)"
-command -v atuin    &>/dev/null && eval "$(atuin init zsh)"
+command -v atuin    &>/dev/null && eval "$(atuin init zsh --disable-up-arrow)"
 command -v starship &>/dev/null && eval "$(starship init zsh)"
 
 # Colorize ls — detect flavor (GNU vs BSD) so this works on Linux, macOS,
