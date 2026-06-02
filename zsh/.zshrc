@@ -12,7 +12,9 @@ bindkey -e
 HISTSIZE=10000
 SAVEHIST=10000
 HISTFILE="$HOME/.zsh_history"
-setopt HIST_IGNORE_ALL_DUPS SHARE_HISTORY HIST_REDUCE_BLANKS
+# atuin owns history search (see init below); SHARE_HISTORY dropped so
+# per-terminal up-arrow isn't undercut by zsh sharing the history file.
+setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
 
 # Completion init — needed before antidote loads OMZ plugins (e.g. gitfast)
 # that source bash completions and call `complete`.
