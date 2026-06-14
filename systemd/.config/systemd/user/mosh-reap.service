@@ -1,0 +1,8 @@
+[Unit]
+Description=Reap stale mosh-server processes (older than 7 days)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pkill --older 604800 mosh-server
+# pkill exits 1 when no processes match — that's the common case, not a failure.
+SuccessExitStatus=1

@@ -36,6 +36,19 @@ alias gcountall="git rev-list --all --count"
 # Aliases — misc
 alias whatismyip="dig +short myip.opendns.com @resolver1.opendns.com"
 alias whitespace="sed 's/ /·/g;s/\t/￫/g;s/\r/§/g;s/\$/¶/g'"
+# Kill stale mosh-server processes, preserving the current session.
+# Heuristic: the newest mosh-server is the one we're connected through.
+moshclean() {
+  local current others
+  current=$(pgrep -u "$USER" -n mosh-server)
+  others=$(pgrep -u "$USER" mosh-server | grep -v "^${current}$")
+  if [ -z "$others" ]; then
+    echo "no stale mosh-server processes"
+    return 0
+  fi
+  echo "killing: $(echo $others | tr '\n' ' ')"
+  echo "$others" | xargs kill
+}
 command -v bat &>/dev/null && alias cat='bat'
 
 # Tool integrations — only run if the binary is present, so the same rc works
