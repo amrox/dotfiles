@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily reap of stale mosh-server processes
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target

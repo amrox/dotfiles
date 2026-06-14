@@ -28,6 +28,9 @@ to `$HOME` directly.
 - **direnv/** — Auto-detects devbox/nix/`.envrc.private`.
 - **atuin/** — Config for the [atuin](https://atuin.sh) shell-history tool.
   Currently all-defaults; tracked so tweaks are captured.
+- **systemd/** — Linux-only. User-level systemd units (no root). Currently
+  `mosh-reap.{service,timer}` for daily cleanup of stale `mosh-server`
+  processes older than 7 days.
 - **system-setup/** — Not a stow package; one-off macOS bootstrap scripts.
 
 ## Conventions
